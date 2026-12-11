@@ -62,12 +62,17 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  const compactAvatarUrl =
+    dbUser.avatarUrl && !dbUser.avatarUrl.startsWith('data:')
+      ? dbUser.avatarUrl
+      : null;
+
   const { token, claims } = signSsoToken({
     user_id: dbUser.id,
     email: dbUser.email,
     full_name: dbUser.fullName,
     nrp: dbUser.nrp,
-    avatar_url: dbUser.avatarUrl,
+    avatar_url: compactAvatarUrl,
     canonical_role: dbUser.canonicalRole,
     division_code: dbUser.divisionCode,
     target_app: targetRaw,
