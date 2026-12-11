@@ -77,9 +77,11 @@ export function LauncherClient({
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold" style={{ color: app.accentHex }}>
-                  {app.name}
-                </h2>
+                <img
+                  src={`/images/${app.id.toLowerCase()}-logo.svg`}
+                  alt={app.name}
+                  className="h-7 w-auto"
+                />
                 <span
                   className={`font-mono-tech inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                     app.health.status === 'HEALTHY'

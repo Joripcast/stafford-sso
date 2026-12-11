@@ -180,9 +180,11 @@ export function StaffordShell({
                       style={{ borderLeftColor: app.color }}
                       className="w-full text-left rounded-[12px] border border-[var(--border)] border-l-4 px-3 py-2 hover:bg-[var(--bg)] cursor-pointer"
                     >
-                      <div className="text-xs font-bold" style={{ color: app.color }}>
-                        {app.name}
-                      </div>
+                      <img
+                        src={`/images/${app.id.toLowerCase()}-logo.svg`}
+                        alt={app.name}
+                        className="h-4 w-auto mb-1"
+                      />
                       <div className="text-[11px] text-[var(--ink-muted)]">{app.sub}</div>
                     </button>
                   ))}

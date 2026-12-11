@@ -89,8 +89,8 @@ export default async function HomePage({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               <div className="bento-card p-4 border-t-4 border-t-[#0084D1]">
-                <div className="text-sm font-bold text-[#0084D1]">Rahma</div>
-                <div className="text-xs text-[var(--ink-muted)] mt-0.5">
+                <img src="/images/rahma-logo.svg" alt="Rahma" className="h-6 w-auto" />
+                <div className="text-xs text-[var(--ink-muted)] mt-1.5">
                   KPI Governance &amp; Mitigasi PICA
                 </div>
                 <div className="font-mono-tech text-[11px] text-[var(--ink-muted)] mt-2">
@@ -98,8 +98,8 @@ export default async function HomePage({
                 </div>
               </div>
               <div className="bento-card p-4 border-t-4 border-t-[#0A7B83]">
-                <div className="text-sm font-bold text-[#0A7B83]">Preston</div>
-                <div className="text-xs text-[var(--ink-muted)] mt-0.5">
+                <img src="/images/preston-logo.svg" alt="Preston" className="h-6 w-auto" />
+                <div className="text-xs text-[var(--ink-muted)] mt-1.5">
                   Rekrutmen, Kontrak &amp; Kanban
                 </div>
                 <div className="font-mono-tech text-[11px] text-[var(--ink-muted)] mt-2">
@@ -107,8 +107,8 @@ export default async function HomePage({
                 </div>
               </div>
               <div className="bento-card p-4 border-t-4 border-t-[#D9810D]">
-                <div className="text-sm font-bold text-[#D9810D]">Derby</div>
-                <div className="text-xs text-[var(--ink-muted)] mt-0.5">
+                <img src="/images/derby-logo.svg" alt="Derby" className="h-6 w-auto" />
+                <div className="text-xs text-[var(--ink-muted)] mt-1.5">
                   Knowledge &amp; Handover Vault
                 </div>
                 <div className="font-mono-tech text-[11px] text-[var(--ink-muted)] mt-2">
