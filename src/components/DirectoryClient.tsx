@@ -5,6 +5,25 @@ import { Printer, RefreshCw } from 'lucide-react';
 import { CANONICAL_ROLES, DIVISION_CODES } from '@/lib/canonical-rbac';
 import { HexRolePicker } from './HexRolePicker';
 
+const ROLE_LABELS: Record<string, string> = {
+  SYSTEM_ADMIN: 'Super Admin',
+  EXECUTIVE_BOD: 'BOD',
+  HC_OFFICER: 'Head Dept',
+  DIVISION_MENTOR: 'Mentor',
+  DIV_STAFF: 'Karyawan Reguler',
+  INTERN: 'Intern',
+};
+
+const DEPT_LABELS: Record<string, string> = {
+  DS: 'DS — Digital Solution',
+  FAT: 'FAT — Finance, Accounting & Tax',
+  HCGA: 'HCGA — Human Capital & GA',
+  MKT: 'MKT — Marketing',
+  MS: 'MS — Manpower Solution',
+  PS: 'PS — Process Solution',
+  SCS: 'SCS — Sales & Commercial Solution',
+};
+
 interface DirectoryUser {
   id: string;
   email: string;
@@ -77,7 +96,7 @@ export function DirectoryClient({
     }
   }
 
-  const canEdit = actorRole === 'SYSTEM_ADMIN' || actorRole === 'HC_OFFICER';
+  const canEdit = actorRole === 'SUPER_ADMIN' || actorRole === 'DEPT_HEAD';
 
   return (
     <div className="space-y-5">
@@ -153,7 +172,7 @@ export function DirectoryClient({
                     >
                       {CANONICAL_ROLES.map((r) => (
                         <option key={r} value={r}>
-                          {r}
+                          {ROLE_LABELS[r] ?? r}
                         </option>
                       ))}
                     </select>
@@ -167,10 +186,10 @@ export function DirectoryClient({
                       }
                       className="font-mono-tech rounded-[10px] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
                     >
-                      <option value="">Tanpa Divisi</option>
+                      <option value="">Tanpa Dept</option>
                       {DIVISION_CODES.map((d) => (
                         <option key={d} value={d}>
-                          {d}
+                          {DEPT_LABELS[d] ?? d}
                         </option>
                       ))}
                     </select>

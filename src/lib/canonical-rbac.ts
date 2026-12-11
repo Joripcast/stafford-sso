@@ -10,10 +10,19 @@ export const CANONICAL_ROLES: readonly CanonicalRole[] = [
 ] as const;
 
 export const DIVISION_CODES: readonly DivisionCode[] = [
+  'DS',
+  'FAT',
+  'HCGA',
+  'MKT',
+  'MS',
+  'PS',
+  'SCS',
+] as const;
+
+export const LEGACY_DIVISION_CODES: readonly DivisionCode[] = [
   'OPS',
   'COM',
   'FIN',
-  'HCGA',
   'ITDT',
 ] as const;
 
@@ -26,27 +35,27 @@ export interface FleetRoleMapping {
 
 const ROLE_MATRIX: Record<CanonicalRole, Omit<FleetRoleMapping, 'STAFFORD'>> = {
   SYSTEM_ADMIN: {
-    RAHMA: 'CPMD_ADMIN',
+    RAHMA: 'SUPER_ADMIN',
     PRESTON: 'ADMIN',
     DERBY: 'SUPER_ADMIN',
   },
   EXECUTIVE_BOD: {
     RAHMA: 'EXECUTIVE',
+    PRESTON: 'BOD',
+    DERBY: 'BOD',
+  },
+  HC_OFFICER: {
+    RAHMA: 'DIV_LEADER',
     PRESTON: 'HR_MANAGER',
     DERBY: 'HC_ADMIN',
   },
-  HC_OFFICER: {
-    RAHMA: 'DIV_LEADER (HCGA)',
-    PRESTON: 'HRD',
-    DERBY: 'HC_ADMIN',
-  },
   DIVISION_MENTOR: {
-    RAHMA: 'DIV_LEADER',
+    RAHMA: 'MENTOR',
     PRESTON: 'MENTOR',
     DERBY: 'MENTOR',
   },
   DIV_STAFF: {
-    RAHMA: 'DIV_LEADER',
+    RAHMA: 'DIV_STAFF',
     PRESTON: 'EMPLOYEE',
     DERBY: 'DIV_STAFF',
   },
@@ -66,7 +75,7 @@ export function mapCanonicalToNativeRole(
   const base = ROLE_MATRIX[canonicalRole][targetApp];
   if (
     targetApp === 'RAHMA' &&
-    (canonicalRole === 'DIVISION_MENTOR' || canonicalRole === 'DIV_STAFF') &&
+    canonicalRole === 'HC_OFFICER' &&
     divisionCode
   ) {
     return `DIV_LEADER (${divisionCode})`;
@@ -91,9 +100,13 @@ export function normalizeDivisionCode(
 ): DivisionCode | null {
   if (!input) return null;
   const upper = String(input).trim().toUpperCase();
-  return (DIVISION_CODES as readonly string[]).includes(upper)
-    ? (upper as DivisionCode)
-    : null;
+  if ((DIVISION_CODES as readonly string[]).includes(upper)) {
+    return upper as DivisionCode;
+  }
+  if ((LEGACY_DIVISION_CODES as readonly string[]).includes(upper)) {
+    return upper as DivisionCode;
+  }
+  return null;
 }
 
 export function canAssignRole(

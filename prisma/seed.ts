@@ -26,56 +26,56 @@ async function main() {
     badgeHex: string;
     useScrypt?: boolean;
   }> = [
-    {
-      email: 'admin@gsi.co.id',
-      fullName: 'IT Administrator GSI',
-      nrp: 'GSI-0001',
-      canonicalRole: 'SYSTEM_ADMIN',
-      divisionCode: 'ITDT',
-      badgeHex: '#4338CA',
-    },
-    {
-      email: 'darmawan.bod@gsi.co.id',
-      fullName: 'Darmawan (Executive BOD)',
-      nrp: 'GSI-0002',
-      canonicalRole: 'EXECUTIVE_BOD',
-      divisionCode: null,
-      badgeHex: '#0F172A',
-      useScrypt: true,
-    },
-    {
-      email: 'staff.hc@gsi.co.id',
-      fullName: 'Sari Wijaya (Staff HC)',
-      nrp: 'GSI-0003',
-      canonicalRole: 'HC_OFFICER',
-      divisionCode: 'HCGA',
-      badgeHex: '#0A7B83',
-    },
-    {
-      email: 'mentor.digital@gsi.co.id',
-      fullName: 'Andi Pratama (Tech Mentor)',
-      nrp: 'GSI-0004',
-      canonicalRole: 'DIVISION_MENTOR',
-      divisionCode: 'ITDT',
-      badgeHex: '#D9810D',
-    },
-    {
-      email: 'employee.ops@gsi.co.id',
-      fullName: 'Rizal Hidayat (Staff Operasional)',
-      nrp: 'GSI-0005',
-      canonicalRole: 'DIV_STAFF',
-      divisionCode: 'OPS',
-      badgeHex: '#0084D1',
-    },
-    {
-      email: 'aulia.rahmawati@itb.ac.id',
-      fullName: 'Aulia Rahmawati (Pemagang)',
-      nrp: 'INT-2026-001',
-      canonicalRole: 'INTERN',
-      divisionCode: 'ITDT',
-      badgeHex: '#0D9488',
-    },
-  ];
+      {
+        email: 'admin@gsi.co.id',
+        fullName: 'IT Administrator GSI (Super Admin)',
+        nrp: 'GSI-0001',
+        canonicalRole: 'SYSTEM_ADMIN',
+        divisionCode: 'DS',
+        badgeHex: '#4338CA',
+      },
+      {
+        email: 'darmawan.bod@gsi.co.id',
+        fullName: 'Darmawan (Executive BOD)',
+        nrp: 'GSI-0002',
+        canonicalRole: 'EXECUTIVE_BOD',
+        divisionCode: null,
+        badgeHex: '#0F172A',
+        useScrypt: true,
+      },
+      {
+        email: 'staff.hc@gsi.co.id',
+        fullName: 'Sari Wijaya (Head Dept HCGA)',
+        nrp: 'GSI-0003',
+        canonicalRole: 'HC_OFFICER',
+        divisionCode: 'HCGA',
+        badgeHex: '#0A7B83',
+      },
+      {
+        email: 'mentor.digital@gsi.co.id',
+        fullName: 'Andi Pratama (Mentor DS)',
+        nrp: 'GSI-0004',
+        canonicalRole: 'DIVISION_MENTOR',
+        divisionCode: 'DS',
+        badgeHex: '#D9810D',
+      },
+      {
+        email: 'employee.ops@gsi.co.id',
+        fullName: 'Rizal Hidayat (Karyawan Reguler MS)',
+        nrp: 'GSI-0005',
+        canonicalRole: 'DIV_STAFF',
+        divisionCode: 'MS',
+        badgeHex: '#0084D1',
+      },
+      {
+        email: 'aulia.rahmawati@itb.ac.id',
+        fullName: 'Aulia Rahmawati (Intern DS)',
+        nrp: 'INT-2026-001',
+        canonicalRole: 'INTERN',
+        divisionCode: 'DS',
+        badgeHex: '#0D9488',
+      },
+    ];
 
   const fleetApps: FleetApp[] = ['STAFFORD', 'RAHMA', 'PRESTON', 'DERBY'];
 

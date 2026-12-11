@@ -28,13 +28,13 @@ describe('STAFFORD Tier-1 Unit: Dual-Hash, Canonical RBAC, WCAG HEX & SSO HMAC',
   it('maps all 6 canonical roles accurately across STAFFORD, RAHMA, PRESTON, DERBY', () => {
     expect(getAllNativeRoles('SYSTEM_ADMIN')).toEqual({
       STAFFORD: 'SYSTEM_ADMIN',
-      RAHMA: 'CPMD_ADMIN',
+      RAHMA: 'SUPER_ADMIN',
       PRESTON: 'ADMIN',
       DERBY: 'SUPER_ADMIN',
     });
-    expect(mapCanonicalToNativeRole('EXECUTIVE_BOD', 'PRESTON')).toBe('HR_MANAGER');
+    expect(mapCanonicalToNativeRole('EXECUTIVE_BOD', 'PRESTON')).toBe('BOD');
     expect(mapCanonicalToNativeRole('HC_OFFICER', 'RAHMA', 'HCGA')).toBe('DIV_LEADER (HCGA)');
-    expect(mapCanonicalToNativeRole('DIV_STAFF', 'DERBY', 'OPS')).toBe('DIV_STAFF');
+    expect(mapCanonicalToNativeRole('DIV_STAFF', 'DERBY', 'DS')).toBe('DIV_STAFF');
     expect(mapCanonicalToNativeRole('INTERN', 'RAHMA')).toBe('INTERN_READONLY');
 
     expect(canAssignRole('SYSTEM_ADMIN', 'SYSTEM_ADMIN')).toBe(true);

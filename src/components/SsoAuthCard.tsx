@@ -137,22 +137,20 @@ export function SsoAuthCard({ redirectAfterLogin = '/' }: { redirectAfterLogin?:
           <button
             type="button"
             onClick={() => setTab('login')}
-            className={`rounded-[9px] px-3 py-1.5 text-xs font-bold cursor-pointer ${
-              tab === 'login'
-                ? 'bg-[#4338CA] text-white'
-                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-            }`}
+            className={`rounded-[9px] px-3 py-1.5 text-xs font-bold cursor-pointer ${tab === 'login'
+              ? 'bg-[#4338CA] text-white'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
           >
             Masuk SSO
           </button>
           <button
             type="button"
             onClick={() => setTab('otp')}
-            className={`rounded-[9px] px-3 py-1.5 text-xs font-bold cursor-pointer ${
-              tab === 'otp'
-                ? 'bg-[#4338CA] text-white'
-                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-            }`}
+            className={`rounded-[9px] px-3 py-1.5 text-xs font-bold cursor-pointer ${tab === 'otp'
+              ? 'bg-[#4338CA] text-white'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
           >
             Aktivasi / Reset OTP
           </button>

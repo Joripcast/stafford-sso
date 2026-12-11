@@ -48,7 +48,7 @@ describe.skipIf(!runDbTests)(
       await prisma.$disconnect();
     });
 
-    it('enforces RBAC 403 on directory creation for DIV_STAFF and creates OutboxEvent for SYSTEM_ADMIN', async () => {
+    it('enforces RBAC 403 on directory creation for EMPLOYEE and creates OutboxEvent for SUPER_ADMIN', async () => {
       const denied = await directoryPost(
         new NextRequest('http://localhost:3002/api/v1/directory/users', {
           method: 'POST',
@@ -82,7 +82,7 @@ describe.skipIf(!runDbTests)(
             fullName: 'Stafford Integration User',
             password: 'Password123!',
             canonicalRole: 'DIVISION_MENTOR',
-            divisionCode: 'ITDT',
+            divisionCode: 'DS',
           }),
         })
       );

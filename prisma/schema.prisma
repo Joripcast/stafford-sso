@@ -20,10 +20,16 @@ enum CanonicalRole {
 }
 
 enum DivisionCode {
+  DS
+  FAT
+  HCGA
+  MKT
+  MS
+  PS
+  SCS
   OPS
   COM
   FIN
-  HCGA
   ITDT
 }
 

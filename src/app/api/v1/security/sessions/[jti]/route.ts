@@ -1,43 +1,27 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { isPhaseEnabled, phaseLockedResponse } from '@/lib/env';
 import { requireAuth } from '@/lib/guard';
+import { SessionAnalyticsService } from '@/services/session-analytics-service';
 
-export async function DELETE(
-  req: NextRequest,
-  context: { params: Promise<{ jti: string }> }
-) {
+export async function GET(req: NextRequest) {
   if (!isPhaseEnabled(3)) return phaseLockedResponse(3);
 
   const auth = await requireAuth(req);
   if ('response' in auth) return auth.response;
 
-  const { jti } = await context.params;
-  const target = await prisma.activeSession.findUnique({ where: { jti } });
-  if (
-    !target ||
-    (target.userId !== auth.user.id && auth.user.canonicalRole !== 'SYSTEM_ADMIN')
-  ) {
-    return NextResponse.json(
-      { success: false, error: { code: 'NOT_FOUND', message: 'Sesi tidak ditemukan.' } },
-      { status: 404 }
-    );
-  }
+  const [sessions, auditEvents] = await Promise.all([
+    SessionAnalyticsService.listActiveSessions(auth.user.id),
+    auth.user.canonicalRole === 'SYSTEM_ADMIN'
+      ? SessionAnalyticsService.listRecentAuditEvents(50)
+      : Promise.resolve([]),
+  ]);
 
-  await prisma.activeSession.update({
-    where: { jti },
-    data: { revokedAt: new Date() },
-  });
-
-  await prisma.auditEvent.create({
+  return NextResponse.json({
+    success: true,
     data: {
-      actorId: auth.user.id,
-      eventType: 'SESSION_REMOTE_REVOKED',
-      entityType: 'ACTIVE_SESSION',
-      entityId: jti,
-      metadata: { targetUserId: target.userId },
+      currentJti: auth.user.jti,
+      sessions,
+      auditEvents,
     },
   });
-
-  return NextResponse.json({ success: true, data: { revokedJti: jti } });
 }
