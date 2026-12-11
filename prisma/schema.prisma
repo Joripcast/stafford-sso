@@ -1,0 +1,167 @@
+// PT Global Service Indonesia (GSI) — STAFFORD Golden Standard Schema
+// PostgreSQL 18 (`stafford_sso`) + Prisma ORM (CRUD/Migrations) + pg.Pool (Analytics, Audit & Atomic TX)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CanonicalRole {
+  SYSTEM_ADMIN
+  EXECUTIVE_BOD
+  HC_OFFICER
+  DIVISION_MENTOR
+  DIV_STAFF
+  INTERN
+}
+
+enum DivisionCode {
+  OPS
+  COM
+  FIN
+  HCGA
+  ITDT
+}
+
+enum FleetApp {
+  STAFFORD
+  RAHMA
+  PRESTON
+  DERBY
+}
+
+enum OutboxStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum OtpPurpose {
+  PASSWORD_RESET
+  ACCOUNT_ACTIVATION
+}
+
+model User {
+  id            String        @id @default(uuid()) @db.Uuid
+  email         String        @unique @db.VarChar(255)
+  fullName      String        @map("full_name") @db.VarChar(255)
+  nrp           String?       @db.VarChar(64)
+  passwordHash  String        @map("password_hash") @db.Text
+  pwdSig        String        @map("pwd_sig") @db.VarChar(32)
+  avatarUrl     String?       @map("avatar_url") @db.Text
+  canonicalRole CanonicalRole @default(DIV_STAFF) @map("canonical_role")
+  divisionCode  DivisionCode? @map("division_code")
+  badgeHex      String        @default("#4338CA") @map("badge_hex") @db.VarChar(7)
+  isActive      Boolean       @default(true) @map("is_active")
+  minTokenIat   BigInt?       @map("min_token_iat")
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  roleMappings   UserRoleMapping[]
+  activeSessions ActiveSession[]
+  auditEvents    AuditEvent[]      @relation("ActorAuditEvents")
+
+  @@index([canonicalRole, isActive])
+  @@index([divisionCode])
+  @@map("users")
+}
+
+model UserRoleMapping {
+  id            String        @id @default(uuid()) @db.Uuid
+  userId        String        @map("user_id") @db.Uuid
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetApp     FleetApp      @map("target_app")
+  canonicalRole CanonicalRole @map("canonical_role")
+  nativeRole    String        @map("native_role") @db.VarChar(60)
+  divisionCode  DivisionCode? @map("division_code")
+  isOverride    Boolean       @default(false) @map("is_override")
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, targetApp])
+  @@index([targetApp, nativeRole])
+  @@map("user_role_mappings")
+}
+
+model SsoTokenNonce {
+  jti        String   @id @db.VarChar(64)
+  userId     String   @map("user_id") @db.Uuid
+  email      String   @db.VarChar(255)
+  targetApp  FleetApp @map("target_app")
+  issuedAt   DateTime @default(now()) @map("issued_at") @db.Timestamptz(6)
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@index([email, targetApp])
+  @@map("sso_token_nonces")
+}
+
+model ActiveSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  jti         String    @unique @db.VarChar(64)
+  userId      String    @map("user_id") @db.Uuid
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceLabel String    @default("Web Browser") @map("device_label") @db.VarChar(180)
+  ipAddress   String    @default("127.0.0.1") @map("ip_address") @db.VarChar(64)
+  issuedApps  String[]  @default(["STAFFORD"]) @map("issued_apps")
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt   DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("active_sessions")
+}
+
+model OutboxEvent {
+  id          String       @id @default(uuid()) @db.Uuid
+  eventType   String       @map("event_type") @db.VarChar(100)
+  targetApp   FleetApp     @map("target_app")
+  targetUrl   String       @map("target_url") @db.Text
+  entityType  String       @map("entity_type") @db.VarChar(50)
+  entityId    String       @map("entity_id") @db.VarChar(100)
+  payload     Json         @db.JsonB
+  status      OutboxStatus @default(PENDING)
+  attempts    Int          @default(0)
+  lastError   String?      @map("last_error") @db.Text
+  processedAt DateTime?    @map("processed_at") @db.Timestamptz(6)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([status, createdAt])
+  @@index([targetApp, status])
+  @@map("outbox_events")
+}
+
+model AuditEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  actor      User?    @relation("ActorAuditEvents", fields: [actorId], references: [id], onDelete: SetNull)
+  eventType  String   @map("event_type") @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(50)
+  entityId   String   @map("entity_id") @db.VarChar(100)
+  ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  metadata   Json     @default("{}") @db.JsonB
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([eventType, createdAt])
+  @@index([actorId])
+  @@map("audit_events")
+}
+
+model OtpChallenge {
+  id         String     @id @default(uuid()) @db.Uuid
+  email      String     @db.VarChar(255)
+  otpHash    String     @map("otp_hash") @db.VarChar(128)
+  purpose    OtpPurpose
+  attempts   Int        @default(0)
+  expiresAt  DateTime   @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime?  @map("consumed_at") @db.Timestamptz(6)
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([email, purpose])
+  @@map("otp_challenges")
+}

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+build/
+*.log
+.env
+.env.local
+storage/
+docs-manual/User-Manual.pdf

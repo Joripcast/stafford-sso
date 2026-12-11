@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F3F4F4;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --border: #CBD5E1;
+  --accent: #4338CA;
+  --accent-soft: #EEF2FF;
+  --rahma: #0084D1;
+  --preston: #0A7B83;
+  --derby: #D9810D;
+}
+
+.dark {
+  --bg: #0B1120;
+  --surface: #0F172A;
+  --surface-elevated: #1E293B;
+  --ink: #E2E8F0;
+  --ink-muted: #94A3B8;
+  --border: #334155;
+  --accent: #818CF8;
+  --accent-soft: #1E1B4B;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-figtree), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .bento-card {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}
